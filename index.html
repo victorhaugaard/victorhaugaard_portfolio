@@ -351,6 +351,38 @@
 
         .video-item .photo-overlay {
             align-items: flex-end;
+            background: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
+        }
+
+        /* Title plus who-did-what credits under each film */
+        .video-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        .video-meta .photo-title {
+            margin-bottom: 2px;
+        }
+
+        .video-credit {
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .video-meta { gap: 4px; }
+            .video-credit { font-size: 10px; letter-spacing: 0.3px; }
+        }
+
+        /* No hover on touch screens: keep the title and credits visible */
+        @media (hover: none) {
+            .video-item .photo-overlay {
+                opacity: 1;
+            }
         }
 
         .video-item:hover video {
@@ -909,9 +941,6 @@
             height: 14px;
         }
 
-        .logo-track .logo-forebildarna {
-            height: 34px;
-        }
 
         .logo-track .logo-bst {
             height: 32px;
@@ -998,9 +1027,6 @@
                 height: 11px;
             }
 
-            .logo-track .logo-forebildarna {
-                height: 26px;
-            }
 
             .logo-track .logo-bst {
                 height: 24px;
@@ -1153,10 +1179,6 @@
                     <img class="logo-item logo-academedia logo-invert" src="assets/logos/academedia.png" alt="AcadeMedia">
                     <span class="logo-tooltip">AcadeMedia</span>
                 </a>
-                <a class="logo-link" href="https://www.forebildsjakten.se" target="_blank" rel="noopener noreferrer">
-                    <img class="logo-item logo-forebildarna" src="assets/logos/forebildarna.png" alt="Förebildarna">
-                    <span class="logo-tooltip">Förebildarna</span>
-                </a>
                 <a class="logo-link" href="https://www.bst.se" target="_blank" rel="noopener noreferrer">
                     <img class="logo-item logo-bst logo-invert" src="assets/logos/bst.png" alt="Bästa Sändningstid">
                     <span class="logo-tooltip">Bästa Sändningstid</span>
@@ -1190,10 +1212,6 @@
                     <img class="logo-item logo-academedia logo-invert" src="assets/logos/academedia.png" alt="AcadeMedia">
                     <span class="logo-tooltip">AcadeMedia</span>
                 </a>
-                <a class="logo-link" href="https://www.forebildsjakten.se" target="_blank" rel="noopener noreferrer">
-                    <img class="logo-item logo-forebildarna" src="assets/logos/forebildarna.png" alt="Förebildarna">
-                    <span class="logo-tooltip">Förebildarna</span>
-                </a>
                 <a class="logo-link" href="https://www.bst.se" target="_blank" rel="noopener noreferrer">
                     <img class="logo-item logo-bst logo-invert" src="assets/logos/bst.png" alt="Bästa Sändningstid">
                     <span class="logo-tooltip">Bästa Sändningstid</span>
@@ -1226,10 +1244,6 @@
                 <a class="logo-link" href="https://www.academedia.se" target="_blank" rel="noopener noreferrer">
                     <img class="logo-item logo-academedia logo-invert" src="assets/logos/academedia.png" alt="AcadeMedia">
                     <span class="logo-tooltip">AcadeMedia</span>
-                </a>
-                <a class="logo-link" href="https://www.forebildsjakten.se" target="_blank" rel="noopener noreferrer">
-                    <img class="logo-item logo-forebildarna" src="assets/logos/forebildarna.png" alt="Förebildarna">
-                    <span class="logo-tooltip">Förebildarna</span>
                 </a>
                 <a class="logo-link" href="https://www.bst.se" target="_blank" rel="noopener noreferrer">
                     <img class="logo-item logo-bst logo-invert" src="assets/logos/bst.png" alt="Bästa Sändningstid">
@@ -1389,32 +1403,14 @@
             </div>
             <div class="photo-item" style="animation-delay: 0.15s">
                 <img loading="lazy" decoding="async" width="800" height="800"
-                    src="assets/img/rgncy-cycling-5-800.webp"
-                    srcset="assets/img/rgncy-cycling-5-800.webp 800w, assets/img/rgncy-cycling-5-1600.webp 1600w"
-                    sizes="(max-width: 768px) 50vw, 350px" alt="rgncy.club – Behind the Scenes">
-                <div class="photo-overlay">
-                    <span class="photo-title">rgncy.club – Behind the Scenes</span>
-                </div>
-            </div>
-            <div class="photo-item" style="animation-delay: 0.2s">
-                <img loading="lazy" decoding="async" width="800" height="800"
-                    src="assets/img/rgncy-cycling-4-800.webp"
-                    srcset="assets/img/rgncy-cycling-4-800.webp 800w, assets/img/rgncy-cycling-4-1600.webp 1600w"
-                    sizes="(max-width: 768px) 50vw, 350px" alt="rgncy.club – Studio Session">
-                <div class="photo-overlay">
-                    <span class="photo-title">rgncy.club – Studio Session</span>
-                </div>
-            </div>
-            <div class="photo-item" style="animation-delay: 0.25s">
-                <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/seoul-800.webp"
                     srcset="assets/img/seoul-800.webp 800w, assets/img/seoul-1600.webp 1600w"
-                    sizes="(max-width: 768px) 100vw, 700px" alt="Seoul, South Korea.">
+                    sizes="(max-width: 768px) 50vw, 350px" alt="Seoul, South Korea.">
                 <div class="photo-overlay">
                     <span class="photo-title">Seoul, South Korea.</span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.3s">
+            <div class="photo-item" style="animation-delay: 0.2s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/namibia-dunes-800.webp"
                     srcset="assets/img/namibia-dunes-800.webp 800w, assets/img/namibia-dunes-1600.webp 1600w"
@@ -1423,7 +1419,16 @@
                     <span class="photo-title">Dunes. Sossousvlei, Namibia.</span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.35s">
+            <div class="photo-item" style="animation-delay: 0.25s">
+                <img loading="lazy" decoding="async" width="800" height="800"
+                    src="assets/img/rolls-royce-5-800.webp"
+                    srcset="assets/img/rolls-royce-5-800.webp 800w, assets/img/rolls-royce-5-1600.webp 1600w"
+                    sizes="(max-width: 768px) 100vw, 700px" alt="Rolls-Royce">
+                <div class="photo-overlay">
+                    <span class="photo-title">Rolls-Royce</span>
+                </div>
+            </div>
+            <div class="photo-item" style="animation-delay: 0.3s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/sokoine-800.webp"
                     srcset="assets/img/sokoine-800.webp 800w, assets/img/sokoine-1600.webp 1600w"
@@ -1432,10 +1437,19 @@
                     <span class="photo-title">Sokoine &amp; Korongoni - Primary Schools, Tanzania</span>
                 </div>
             </div>
+            <div class="photo-item" style="animation-delay: 0.35s">
+                <img loading="lazy" decoding="async" width="800" height="800"
+                    src="assets/img/rolls-royce-2-800.webp"
+                    srcset="assets/img/rolls-royce-2-800.webp 800w, assets/img/rolls-royce-2-1600.webp 1600w"
+                    sizes="(max-width: 768px) 50vw, 350px" alt="Rolls-Royce">
+                <div class="photo-overlay">
+                    <span class="photo-title">Rolls-Royce</span>
+                </div>
+            </div>
             <div class="photo-item" style="animation-delay: 0.4s">
                 <img loading="lazy" decoding="async" width="800" height="800"
-                    src="assets/img/forest-800.webp"
-                    srcset="assets/img/forest-800.webp 800w, assets/img/forest-1600.webp 1600w"
+                    src="assets/img/photo7-800.webp"
+                    srcset="assets/img/photo7-800.webp 800w, assets/img/photo7-1600.webp 1600w"
                     sizes="(max-width: 768px) 50vw, 350px" alt="Photography by Victor Haugaard">
                 <div class="photo-overlay">
                     <span class="photo-title"></span>
@@ -1443,8 +1457,8 @@
             </div>
             <div class="photo-item" style="animation-delay: 0.45s">
                 <img loading="lazy" decoding="async" width="800" height="800"
-                    src="assets/img/photo7-800.webp"
-                    srcset="assets/img/photo7-800.webp 800w, assets/img/photo7-1600.webp 1600w"
+                    src="assets/img/forest-800.webp"
+                    srcset="assets/img/forest-800.webp 800w, assets/img/forest-1600.webp 1600w"
                     sizes="(max-width: 768px) 100vw, 700px" alt="Photography by Victor Haugaard">
                 <div class="photo-overlay">
                     <span class="photo-title"></span>
@@ -1470,6 +1484,24 @@
             </div>
             <div class="photo-item" style="animation-delay: 0.6s">
                 <img loading="lazy" decoding="async" width="800" height="800"
+                    src="assets/img/rolls-royce-4-800.webp"
+                    srcset="assets/img/rolls-royce-4-800.webp 800w, assets/img/rolls-royce-4-1600.webp 1600w"
+                    sizes="(max-width: 768px) 50vw, 350px" alt="Rolls-Royce">
+                <div class="photo-overlay">
+                    <span class="photo-title">Rolls-Royce</span>
+                </div>
+            </div>
+            <div class="photo-item" style="animation-delay: 0.05s">
+                <img loading="lazy" decoding="async" width="800" height="800"
+                    src="assets/img/rolls-royce-1-800.webp"
+                    srcset="assets/img/rolls-royce-1-800.webp 800w, assets/img/rolls-royce-1-1600.webp 1600w"
+                    sizes="(max-width: 768px) 100vw, 700px" alt="Rolls-Royce">
+                <div class="photo-overlay">
+                    <span class="photo-title">Rolls-Royce</span>
+                </div>
+            </div>
+            <div class="photo-item" style="animation-delay: 0.1s">
+                <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/kvl06400-800.webp"
                     srcset="assets/img/kvl06400-800.webp 800w, assets/img/kvl06400-1600.webp 1600w"
                     sizes="(max-width: 768px) 50vw, 350px" alt="Photography by Victor Haugaard">
@@ -1477,16 +1509,7 @@
                     <span class="photo-title"></span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.05s">
-                <img loading="lazy" decoding="async" width="800" height="800"
-                    src="assets/img/into-the-wild-800.webp"
-                    srcset="assets/img/into-the-wild-800.webp 800w, assets/img/into-the-wild-1600.webp 1600w"
-                    sizes="(max-width: 768px) 100vw, 700px" alt="Into the Wild">
-                <div class="photo-overlay">
-                    <span class="photo-title">Into the Wild</span>
-                </div>
-            </div>
-            <div class="photo-item" style="animation-delay: 0.1s">
+            <div class="photo-item" style="animation-delay: 0.15s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/travels-800.webp"
                     srcset="assets/img/travels-800.webp 800w, assets/img/travels-1600.webp 1600w"
@@ -1495,16 +1518,43 @@
                     <span class="photo-title">Travels</span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.15s">
+            <div class="photo-item" style="animation-delay: 0.2s">
+                <img loading="lazy" decoding="async" width="800" height="800"
+                    src="assets/img/into-the-wild-800.webp"
+                    srcset="assets/img/into-the-wild-800.webp 800w, assets/img/into-the-wild-1600.webp 1600w"
+                    sizes="(max-width: 768px) 50vw, 350px" alt="Into the Wild">
+                <div class="photo-overlay">
+                    <span class="photo-title">Into the Wild</span>
+                </div>
+            </div>
+            <div class="photo-item" style="animation-delay: 0.25s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/slow-shutter-800.webp"
                     srcset="assets/img/slow-shutter-800.webp 800w, assets/img/slow-shutter-1600.webp 1600w"
-                    sizes="(max-width: 768px) 50vw, 350px" alt="Slow Shutter">
+                    sizes="(max-width: 768px) 100vw, 700px" alt="Slow Shutter">
                 <div class="photo-overlay">
                     <span class="photo-title">Slow Shutter</span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.2s">
+            <div class="photo-item" style="animation-delay: 0.3s">
+                <img loading="lazy" decoding="async" width="800" height="800"
+                    src="assets/img/rgncy-cycling-5-800.webp"
+                    srcset="assets/img/rgncy-cycling-5-800.webp 800w, assets/img/rgncy-cycling-5-1600.webp 1600w"
+                    sizes="(max-width: 768px) 50vw, 350px" alt="rgncy.club – Behind the Scenes">
+                <div class="photo-overlay">
+                    <span class="photo-title">rgncy.club – Behind the Scenes</span>
+                </div>
+            </div>
+            <div class="photo-item" style="animation-delay: 0.35s">
+                <img loading="lazy" decoding="async" width="800" height="800"
+                    src="assets/img/rolls-royce-3-800.webp"
+                    srcset="assets/img/rolls-royce-3-800.webp 800w, assets/img/rolls-royce-3-1600.webp 1600w"
+                    sizes="(max-width: 768px) 50vw, 350px" alt="Rolls-Royce">
+                <div class="photo-overlay">
+                    <span class="photo-title">Rolls-Royce</span>
+                </div>
+            </div>
+            <div class="photo-item" style="animation-delay: 0.4s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/gene-800.webp"
                     srcset="assets/img/gene-800.webp 800w, assets/img/gene-1600.webp 1600w"
@@ -1513,7 +1563,7 @@
                     <span class="photo-title"></span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.25s">
+            <div class="photo-item" style="animation-delay: 0.45s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/contrasts-800.webp"
                     srcset="assets/img/contrasts-800.webp 800w, assets/img/contrasts-1600.webp 1600w"
@@ -1522,7 +1572,7 @@
                     <span class="photo-title">Contrasts</span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.3s">
+            <div class="photo-item" style="animation-delay: 0.5s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/lights-800.webp"
                     srcset="assets/img/lights-800.webp 800w, assets/img/lights-1600.webp 1600w"
@@ -1531,7 +1581,7 @@
                     <span class="photo-title">Lights</span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.35s">
+            <div class="photo-item" style="animation-delay: 0.55s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/photo26-800.webp"
                     srcset="assets/img/photo26-800.webp 800w, assets/img/photo26-1600.webp 1600w"
@@ -1540,25 +1590,34 @@
                     <span class="photo-title"></span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.4s">
+            <div class="photo-item" style="animation-delay: 0.6s">
+                <img loading="lazy" decoding="async" width="800" height="800"
+                    src="assets/img/rolls-royce-8-800.webp"
+                    srcset="assets/img/rolls-royce-8-800.webp 800w, assets/img/rolls-royce-8-1600.webp 1600w"
+                    sizes="(max-width: 768px) 50vw, 350px" alt="Rolls-Royce">
+                <div class="photo-overlay">
+                    <span class="photo-title">Rolls-Royce</span>
+                </div>
+            </div>
+            <div class="photo-item" style="animation-delay: 0.05s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/photo27-800.webp"
                     srcset="assets/img/photo27-800.webp 800w, assets/img/photo27-1600.webp 1600w"
-                    sizes="(max-width: 768px) 50vw, 350px" alt="Photography by Victor Haugaard">
-                <div class="photo-overlay">
-                    <span class="photo-title"></span>
-                </div>
-            </div>
-            <div class="photo-item" style="animation-delay: 0.45s">
-                <img loading="lazy" decoding="async" width="800" height="800"
-                    src="assets/img/photo28-800.webp"
-                    srcset="assets/img/photo28-800.webp 800w, assets/img/photo28-1600.webp 1600w"
                     sizes="(max-width: 768px) 100vw, 700px" alt="Photography by Victor Haugaard">
                 <div class="photo-overlay">
                     <span class="photo-title"></span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.5s">
+            <div class="photo-item" style="animation-delay: 0.1s">
+                <img loading="lazy" decoding="async" width="800" height="800"
+                    src="assets/img/photo28-800.webp"
+                    srcset="assets/img/photo28-800.webp 800w, assets/img/photo28-1600.webp 1600w"
+                    sizes="(max-width: 768px) 50vw, 350px" alt="Photography by Victor Haugaard">
+                <div class="photo-overlay">
+                    <span class="photo-title"></span>
+                </div>
+            </div>
+            <div class="photo-item" style="animation-delay: 0.15s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/photo30-800.webp"
                     srcset="assets/img/photo30-800.webp 800w, assets/img/photo30-1600.webp 1600w"
@@ -1567,7 +1626,7 @@
                     <span class="photo-title"></span>
                 </div>
             </div>
-            <div class="photo-item" style="animation-delay: 0.55s">
+            <div class="photo-item" style="animation-delay: 0.2s">
                 <img loading="lazy" decoding="async" width="800" height="800"
                     src="assets/img/peru-800.webp"
                     srcset="assets/img/peru-800.webp 800w, assets/img/peru-1600.webp 1600w"
@@ -1586,7 +1645,10 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Showreel 2026</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Showreel 2026</span>
+                        <span class="video-credit">Edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1595,7 +1657,11 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Polestar – All Roads Lead Here</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Polestar – All Roads Lead Here</span>
+                        <span class="video-credit">Edit: Victor Haugaard</span>
+                        <span class="video-credit">Original footage: Polestar</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item video-carousel">
@@ -1604,7 +1670,29 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Polestar × Gran Turismo – Design Contest</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Polestar × Gran Turismo – Design Contest</span>
+                        <span class="video-credit">Production, interview setup, DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-item video-carousel" data-current="0"
+                data-videos='[{"src": "assets/videos/rolls-royce-autumn-elegance.mp4", "poster": "assets/posters/rolls-royce.webp", "title": "Rolls-Royce – Cullinan: Autumn Elegance"}, {"src": "assets/videos/rolls-royce-blue-interior.mp4", "poster": "assets/posters/rolls-royce.webp", "title": "Rolls-Royce – Cullinan: Blue Interior"}]'>
+                <video preload="none" playsinline poster="assets/posters/rolls-royce.webp">
+                    <source data-src="assets/videos/rolls-royce-autumn-elegance.mp4" type="video/mp4">
+                </video>
+                <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
+                <div class="carousel-arrow prev" onclick="switchCarouselVideo(event, this.parentElement, -1)"></div>
+                <div class="carousel-arrow next" onclick="switchCarouselVideo(event, this.parentElement, 1)"></div>
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="photo-overlay">
+                    <div class="video-meta">
+                        <span class="photo-title">Rolls-Royce – Cullinan: Autumn Elegance</span>
+                        <span class="video-credit">Production, DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item video-carousel" data-current="0"
@@ -1622,7 +1710,10 @@
                     <span class="dot"></span>
                 </div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Netflix – A Couple of Lies: Masterplan Breakdown</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Netflix – A Couple of Lies: Masterplan Breakdown</span>
+                        <span class="video-credit">Edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item video-carousel" data-current="0"
@@ -1638,7 +1729,10 @@
                     <span class="dot"></span>
                 </div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Physical 100 Sweden – Occupation</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Physical 100 Sweden – Occupation</span>
+                        <span class="video-credit">Edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1647,7 +1741,11 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Every Step Counts – Göteborgsvarvet 2026</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Every Step Counts – Göteborgsvarvet 2026</span>
+                        <span class="video-credit">Additional camera: Victor Haugaard</span>
+                        <span class="video-credit">Edit: Christoffer Ågren, rgncy.club</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1656,7 +1754,11 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Darin - Aftermovie 2025</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Darin - Aftermovie 2025</span>
+                        <span class="video-credit">Camera: Victor Haugaard &amp; Christoffer Ågren</span>
+                        <span class="video-credit">Edit: Christoffer Ågren</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1665,7 +1767,10 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Showreel</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Showreel 2021–2025</span>
+                        <span class="video-credit">DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1674,7 +1779,10 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Wedding Movie - Adam &amp; Alexandra</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Wedding Movie - Adam &amp; Alexandra</span>
+                        <span class="video-credit">DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1683,7 +1791,10 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Wedding Movie - Anton &amp; Josefin</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Wedding Movie - Anton &amp; Josefin</span>
+                        <span class="video-credit">DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1692,7 +1803,10 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Spitzkoppe, Namibia</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Spitzkoppe, Namibia</span>
+                        <span class="video-credit">DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1701,7 +1815,10 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Sokoine Primary School</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Sokoine Primary School</span>
+                        <span class="video-credit">DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1710,7 +1827,10 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Calma Tapas Bar</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Calma Tapas Bar</span>
+                        <span class="video-credit">DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1719,7 +1839,10 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Portugal After Movie 2021</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Portugal After Movie 2021</span>
+                        <span class="video-credit">DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
             <div class="video-item">
@@ -1728,7 +1851,10 @@
                 </video>
                 <div class="play-icon" onclick="playVideo(event, this.parentElement)"></div>
                 <div class="photo-overlay">
-                    <span class="photo-title">Västkusten Presents</span>
+                    <div class="video-meta">
+                        <span class="photo-title">Västkusten Presents</span>
+                        <span class="video-credit">DOP, edit &amp; grade: Victor Haugaard</span>
+                    </div>
                 </div>
             </div>
         </div>
